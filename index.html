@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CR AI Ultimate">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Clash Royale AI Ultimate</title>
+<style>
+:root{--bg:#0b1220;--panel:#151f31;--panel2:#1d2a40;--text:#f3f6fc;--muted:#9aabc3;--gold:#ffc857;--blue:#5eb6ff;--green:#52d69a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b3150 0,#0b1220 48%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(24px + env(safe-area-inset-bottom));}
+.app{max-width:760px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 14px}.brand{display:flex;gap:11px;align-items:center}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#ffc857,#ed8d24);display:grid;place-items:center;color:#192438;font-size:25px;font-weight:900;box-shadow:0 7px 22px #ffb52b44}.brand h1{font-size:18px;margin:0}.brand small{color:var(--muted)}button,select,input{font:inherit}button{border:0;border-radius:12px;padding:12px 15px;background:var(--gold);color:#182235;font-weight:800;cursor:pointer}button.secondary{background:#263650;color:var(--text);border:1px solid #344762}button.ghost{background:transparent;color:var(--blue);padding:8px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 14px}.tab{white-space:nowrap;background:#1b2940;color:var(--muted);padding:10px 13px;border-radius:12px;font-weight:700}.tab.active{background:var(--gold);color:#192438}.hero{background:linear-gradient(120deg,#263c5b,#172438);border:1px solid #3a506d;border-radius:20px;padding:18px;margin-bottom:14px}.hero h2{margin:0 0 6px;font-size:22px}.hero p{margin:0;color:#c1cee0;line-height:1.45}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat,.card,.section{background:var(--panel);border:1px solid #293951;border-radius:16px;padding:14px}.stat b{display:block;font-size:22px;color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}.section{margin:12px 0}.section h3{margin:0 0 12px;font-size:16px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.muted{color:var(--muted)}.deckgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.slot{min-height:88px;background:#202f46;border:1px solid #354a66;border-radius:12px;padding:9px 5px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}.slot .emoji{font-size:25px}.slot b{font-size:11px;line-height:1.15}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#283b55;color:#b9cbe2;font-size:11px}.decklist{display:grid;gap:10px}.deckitem{background:var(--panel);border:1px solid #293951;border-radius:15px;padding:13px}.deckhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.deckhead strong{color:var(--gold)}.mini{display:flex;flex-wrap:wrap;gap:5px}.mini span{background:#263650;border-radius:8px;padding:6px 7px;font-size:11px}.field{width:100%;padding:12px;border-radius:11px;border:1px solid #344762;background:#101a2a;color:var(--text);margin:5px 0 10px}.cardlist{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;max-height:360px;overflow:auto}.pick{display:flex;align-items:center;gap:8px;background:#1c2a40;border:1px solid #30435d;border-radius:10px;padding:9px;font-size:13px}.pick input{accent-color:var(--gold)}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);line-height:1.5}.bar{height:8px;background:#293951;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#54d69b,#ffc857)}.result{margin-top:10px;padding:12px;background:#102b2b;border:1px solid #23604c;border-radius:12px}.footer{text-align:center;color:#71839d;font-size:11px;padding:18px 0}.danger{color:var(--red)}@media(min-width:600px){.deckgrid{grid-template-columns:repeat(8,1fr)}.cardlist{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><div class="brand"><div class="logo">⚔</div><div><h1>CLASH ROYALE AI</h1><small>ULTIMATE • Deck Lab</small></div></div><button class="secondary" id="installBtn" hidden>Install</button></header>
+<nav class="tabs"><button class="tab active" data-tab="home">🏠 Kryesore</button><button class="tab" data-tab="builder">🧠 Deck AI</button><button class="tab" data-tab="battle">⚔ Simulator</button><button class="tab" data-tab="cards">🃏 Kartat</button></nav>
+<section id="home" class="page">
+<div class="hero"><h2>Ndërto deck-un tënd fitues.</h2><p>Gjenero kombinime, krahaso balancën dhe provo simulime strategjike. Ky është simulator eksperimental, jo lidhje me lojën zyrtare.</p></div>
+<div class="stats"><div class="stat"><b id="deckCount">0</b><span>Deck-e të ruajtura</span></div><div class="stat"><b id="bestScore">—</b><span>Score më i lartë</span></div><div class="stat"><b id="avgWins">0</b><span>Fitore simulimi</span></div></div>
+<div class="section"><h3>Deck-u aktual</h3><div class="deckgrid" id="currentDeck"></div><div class="row" style="margin-top:12px"><button id="goBuild">Gjenero deck</button><button class="secondary" id="saveCurrent">Ruaj deck-un</button></div></div>
+<div class="section"><h3>Si funksionon?</h3><p class="notice">AI përdor role të kartave, elixir cost dhe rregulla heuristike për të renditur deck-et. Battle Simulator është model i thjeshtuar për testim, jo simulim i motorit real të Clash Royale.</p></div>
+</section>
+<section id="builder" class="page hidden">
+<div class="hero"><h2>AI Deck Generator</h2><p>Zgjidh kartat që ke në koleksion, pastaj gjenero deck-et më të balancuara.</p></div>
+<div class="section"><h3>Kartat në pool (<span id="poolCount">0</span>)</h3><div class="row"><button id="selectAll" class="secondary">Zgjidh të gjitha</button><button id="clearAll" class="secondary">Pastro</button></div><input id="searchCards" class="field" placeholder="Kërko kartë..."><div id="pool" class="cardlist"></div><p class="notice">Lista fillestare është shembull me karta të njohura. Përditësoje sipas koleksionit tënd.</p><button id="generate" style="width:100%">✨ Gjenero TOP 10 DECKS</button></div>
+<div id="ranked" class="decklist"></div>
+</section>
+<section id="battle" class="page hidden">
+<div class="hero"><h2>Battle Simulator</h2><p>Zgjidh deck-un aktual dhe një kundërshtar të gjeneruar. Rezultati është vlerësim heuristik.</p></div>
+<div class="section"><h3>Përballja</h3><label class="muted">Kundërshtar</label><select id="opponent" class="field"></select><button id="simulate" style="width:100%">⚔ Simulo 100 ndeshje</button><div id="battleResult"></div></div>
+</section>
+<section id="cards" class="page hidden">
+<div class="hero"><h2>Karta & rolet</h2><p>Rregullo pool-in për ta përshtatur me kartat që dëshiron të përdorësh.</p></div><div class="section"><p class="notice">Kostoja dhe rolet janë të dhëna orientuese të këtij prototipi. Kontrolloji para se të mbështetesh te score.</p><div id="cardInfo" class="decklist"></div></div>
+</section>
+<div class="footer">CR AI Ultimate • Fan-made strategy tool • Nuk është produkt zyrtar i Supercell</div>
+</main>
+<script>
+const DB=[
+["Hog Rider",4,"🐗",["win_condition","cycle","ground_defense"]],["Giant",5,"🗿",["win_condition","tank"]],["Royal Giant",6,"👑",["win_condition","tank"]],["Balloon",5,"🎈",["win_condition","air_attack"]],["Miner",3,"⛏️",["win_condition","cycle"]],["Goblin Barrel",3,"🛢️",["win_condition","spell_bait"]],
+["Fireball",4,"🔥",["spell"]],["Zap",2,"⚡",["spell","cycle"]],["Arrows",3,"🏹",["spell"]],["Poison",4,"☠️",["spell"]],["The Log",2,"🪵",["spell","cycle"]],["Freeze",4,"❄️",["spell"]],
+["Tesla",4,"🔋",["building","air_defense"]],["Cannon",3,"💣",["building","ground_defense","cycle"]],["Inferno Tower",5,"🐉",["building","air_defense"]],["Bomb Tower",4,"💥",["building","ground_defense"]],["Musketeer",4,"🔫",["air_defense","support"]],["Baby Dragon",4,"🐲",["air_defense","splash","support"]],["Mega Minion",3,"🦇",["air_defense","support"]],["Archers",3,"🏹",["air_defense","cycle"]],["Minions",3,"🦋",["air_defense"]],["Electro Wizard",4,"⚡",["air_defense","support"]],["Wizard",5,"🧙",["air_defense","splash","support"]],
+["Skeletons",1,"💀",["cycle","ground_defense"]],["Ice Spirit",1,"🧊",["cycle"]],["Valkyrie",4,"🪓",["ground_defense","splash"]],["Mini P.E.K.K.A",4,"🤖",["ground_defense"]],["Knight",3,"🛡️",["ground_defense","cycle"]],["Mega Knight",7,"🦾",["ground_defense","splash"]],["Dark Prince",4,"🐴",["ground_defense","splash"]],["Goblin Gang",3,"👺",["ground_defense","cycle"]],["Guards",3,"🛡️",["ground_defense"]],["Bats",2,"🦇",["air_defense","cycle"]],["Firecracker",3,"🎆",["air_defense","support"]],["Phoenix",4,"🔥",["air_defense","support"]]
+].map(([name,cost,emoji,roles])=>({name,cost,emoji,roles}));
+const $=id=>document.getElementById(id);
+let selected=new Set(DB.map(c=>c.name)), current=[], ranked=[], saved=JSON.parse(localStorage.getItem("cr_saved")||"[]"), wins=Number(localStorage.getItem("cr_wins")||0);
+function avg(d){return d.reduce((s,c)=>s+c.cost,0)/8}
+function scoreDeck(d){
+ const roles=d.flatMap(c=>c.roles), count=r=>roles.filter(x=>x===r).length, n=count("win_condition"), spells=count("spell"),build=count("building"),air=count("air_defense"),cycle=count("cycle");
+ if(n<1||n>2||spells<1||build<1||air<2)return -999;
+ let s=20*n+12*Math.min(spells,2)+12+12*Math.min(air,2)+7*Math.min(cycle,2)-Math.abs(avg(d)-3.6)*13;
+ if(n===2)s-=8;if(build>1)s-=4;
+ if(d.some(c=>c.name==="Musketeer")&&d.some(c=>c.name==="Baby Dragon"))s+=7;
+ const combos=[["Hog Rider","Fireball"],["Hog Rider","Zap"],["Giant","Musketeer"],["Giant","Baby Dragon"],["Miner","Poison"],["Royal Giant","Fireball"],["Balloon","Freeze"],["Hog Rider","Cannon"],["Balloon","Baby Dragon"]];
+ combos.forEach(([a,b])=>{if(d.some(c=>c.name===a)&&d.some(c=>c.name===b))s+=5});
+ if(d.some(c=>c.name==="Cannon")&&d.some(c=>c.name==="Tesla"))s-=10;
+ if(avg(d)>4.5)s-=8;
+ return s;
+}
+function drawDeck(d,target){$(target).innerHTML=d.map(c=>`<div class="slot"><span class="emoji">${c.emoji}</span><b>${c.name}</b><span class="pill">${c.cost} elixir</span></div>`).join("")}
+function refreshHome(){$("deckCount").textContent=saved.length;$("bestScore").textContent=saved.length?Math.max(...saved.map(x=>x.score)).toFixed(1):"—";$("avgWins").textContent=wins;drawDeck(current.length?current:DB.slice(0,8),"currentDeck")}
+function renderPool(){let q=$("searchCards").value.toLowerCase();$("pool").innerHTML=DB.filter(c=>c.name.toLowerCase().includes(q)).map(c=>`<label class="pick"><input type="checkbox" data-card="${c.name}" ${selected.has(c.name)?"checked":""}><span>${c.emoji} ${c.name} <small class="muted">(${c.cost})</small></span></label>`).join("");$("poolCount").textContent=selected.size}
+function renderRanked(){ $("ranked").innerHTML=ranked.map((x,i)=>`<div class="deckitem"><div class="deckhead"><b>DECK ${i+1}</b><strong>Score ${x.score.toFixed(1)} • ${avg(x.deck).toFixed(2)} elixir</strong></div><div class="mini">${x.deck.map(c=>`<span>${c.emoji} ${c.name}</span>`).join("")}</div><div class="row" style="margin-top:10px"><button class="secondary" data-use="${i}">Përdor</button><button class="secondary" data-save="${i}">Ruaj</button></div></div>`).join("")||'<p class="muted">Shtyp gjenero për të parë rezultatet.</p>';updateOpponent()}
+function updateOpponent(){$("opponent").innerHTML=ranked.map((x,i)=>`<option value="${i}">Deck ${i+1} • ${x.score.toFixed(1)}</option>`).join("")}
+function generate(){let pool=DB.filter(c=>selected.has(c.name));ranked=[];if(pool.length<8){alert("Zgjidh të paktën 8 karta.");return}for(let d of combinations(pool,8)){let s=scoreDeck(d);if(s>0)ranked.push({score:s,deck:d})}ranked.sort((a,b)=>b.score-a.score);let seen=new Set();ranked=ranked.filter(x=>{let k=x.deck.map(c=>c.name).sort().join("|");if(seen.has(k))return false;seen.add(k);return true}).slice(0,10);current=ranked[0]?.deck||[];renderRanked();refreshHome()}
+function combinations(a,k){let out=[];function go(start,arr){if(arr.length===k){out.push(arr.slice());return}for(let i=start;i<=a.length-(k-arr.length);i++){arr.push(a[i]);go(i+1,arr);arr.pop()}}go(0,[]);return out}
+function save(d,s){if(!d?.length)return; saved.unshift({deck:d.map(c=>c.name),score:s??scoreDeck(d),date:new Date().toLocaleDateString("sq-AL")});saved=saved.slice(0,50);localStorage.setItem("cr_saved",JSON.stringify(saved));refreshHome()}
+function battle(){if(!current.length||!ranked.length){$("battleResult").innerHTML='<p class="muted">Gjenero deck-et fillimisht.</p>';return}let opp=ranked[Number($("opponent").value)]?.deck||ranked[0].deck;let a=scoreDeck(current),b=scoreDeck(opp);let p=1/(1+Math.exp(-(a-b)/12));let winsNow=0;for(let i=0;i<100;i++)if(Math.random()<p)winsNow++;wins+=winsNow;localStorage.setItem("cr_wins",wins);let pct=winsNow;let strengths=current.flatMap(c=>c.roles);let gaps=[];if(!strengths.includes("air_defense"))gaps.push("mbrojtje ajrore");if(!strengths.includes("spell"))gaps.push("spell");if(!strengths.includes("building"))gaps.push("building");$("battleResult").innerHTML=`<div class="result"><h3>${pct>=50?"Avantazh i simuluar":"Kundërshtari ka avantazh"}</h3><div style="font-size:28px;color:var(--gold);font-weight:900">${pct} / 100 fitore</div><div class="bar"><i style="width:${pct}%"></i></div><p class="notice">Vlerësim i bazuar në diferencën e score-it (${a.toFixed(1)} kundër ${b.toFixed(1)}), me variacion rastësor. Nuk është rezultat i ndeshjeve reale.</p>${gaps.length?`<p class="danger">Mund të mungojë: ${gaps.join(", ")}</p>`:"<p>Balanca bazë e roleve duket e plotë.</p>"}</div>`;refreshHome()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!==b.dataset.tab))});
+$("goBuild").onclick=()=>document.querySelector('[data-tab="builder"]').click();$("generate").onclick=generate;$("searchCards").oninput=renderPool;
+$("pool").onchange=e=>{let n=e.target.dataset.card;if(!n)return;e.target.checked?selected.add(n):selected.delete(n);$("poolCount").textContent=selected.size};
+$("selectAll").onclick=()=>{selected=new Set(DB.map(c=>c.name));renderPool()};$("clearAll").onclick=()=>{selected.clear();renderPool()};
+$("ranked").onclick=e=>{let u=e.target.dataset.use,s=e.target.dataset.save;if(u!==undefined){current=ranked[Number(u)].deck;refreshHome();document.querySelector('[data-tab="home"]').click()}if(s!==undefined)save(ranked[Number(s)].deck,ranked[Number(s)].score)};
+$("saveCurrent").onclick=()=>save(current);$("simulate").onclick=battle;
+$("cardInfo").innerHTML=DB.map(c=>`<div class="deckitem"><b>${c.emoji} ${c.name}</b><div class="muted">${c.cost} elixir • ${c.roles.join(", ")}</div></div>`).join("");
+renderPool();refreshHome();
+let deferredPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("installBtn").hidden=false});$("installBtn").onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else alert("Në iPhone: hapeni në Safari → Share → Add to Home Screen.")};
+if("serviceWorker" in navigator && location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
